@@ -1,130 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أسباب أحبك يا مهره</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<title>صندوق مهره</title>
+<meta name="claude:search" content="لعبة ألغاز رومانسية بالعربي باسم صندوق مهره. يحل الزائر ستة أقفال: ترتيب حروف، فزورة، لوحة أنوار، صور متشابهة، وتسلسل، ثم يظهر خاتم ورسالة. تشبه غرف الهروب الصغيرة.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0d2b33; --card:#143a45; --ink:#f6e3c5; --soft:#9fc3c9; --coral:#ff7a6b; --on-coral:#2b0f0b;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){ --bg:#fdf2e3; --card:#fff; --ink:#2a2a33; --soft:#6b6b78; --coral:#e8503f; --on-coral:#fff; }
-}
-:root[data-theme="light"]{ --bg:#fdf2e3; --card:#fff; --ink:#2a2a33; --soft:#6b6b78; --coral:#e8503f; --on-coral:#fff; }
+:root{--bg:#fbe9ee;--card:#fff8f9;--ink:#4a1426;--brass:#a82d52;--rose:#8c5a14;--line:#a82d5233;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0a18;--card:#421226;--ink:#ffeef2;--brass:#ff9db5;--rose:#f0c674;--line:#ff9db540;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a0a18;--card:#421226;--ink:#ffeef2;--brass:#ff9db5;--rose:#f0c674;--line:#ff9db540;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;overflow:hidden}
-main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center}
-h1{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:clamp(1.8rem,7vw,2.8rem);margin:0}
-.sub{color:var(--soft);margin:0;min-height:1.5em}
-#heart{
-  width:min(58vw,240px);aspect-ratio:1;border:0;background:none;cursor:pointer;padding:0;
-  animation:beat 1.6s ease-in-out infinite;
-}
-#heart svg{width:100%;height:100%;fill:var(--coral);filter:drop-shadow(0 10px 24px color-mix(in srgb,var(--coral) 45%,transparent))}
-#heart:active{transform:scale(.92)}
-#heart:focus-visible,button:focus-visible{outline:3px solid var(--soft);outline-offset:4px}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-#reason{
-  min-height:7.5rem;width:min(100%,26rem);background:var(--card);border-radius:22px;padding:22px 20px;
-  font-size:clamp(1.25rem,4.8vw,1.55rem);line-height:1.8;display:flex;align-items:center;justify-content:center;
-}
-#reason.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
-@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
-#final{display:none;flex-direction:column;align-items:center;gap:20px}
-#final p{font-family:"Aref Ruqaa",serif;font-size:clamp(1.5rem,6vw,2.2rem);margin:0;line-height:1.7}
-.row{display:flex;gap:16px}
-.btn{font:inherit;font-size:1.25rem;border:0;border-radius:999px;padding:14px 36px;cursor:pointer}
-#yes{background:var(--coral);color:var(--on-coral)}
-#no{background:var(--card);color:var(--ink)}
-#no.run{position:fixed;transition:left .25s,top .25s}
-#win{display:none;font-family:"Aref Ruqaa",serif;font-size:clamp(1.6rem,6.5vw,2.4rem);line-height:1.8;margin:0}
-.c{position:fixed;top:-6vh;pointer-events:none;color:var(--coral);animation:drop linear forwards}
-@keyframes drop{to{transform:translateY(112vh) rotate(60deg);opacity:.2}}
-@media (prefers-reduced-motion: reduce){#heart{animation:none}#reason.pop{animation:none}.c{display:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.8 Tajawal,sans-serif;text-align:center}
+main{max-width:26rem;margin:auto;padding:2rem 1.2rem}
+h1{font:700 2.8rem/1.3 'Aref Ruqaa',serif;margin:0;color:var(--brass)}
+h2{margin:0 0 .4rem;font-size:1.25rem}
+#words{display:flex;gap:.6rem;justify-content:center;margin:1.4rem 0}
+#pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+#pairs button{height:4rem;font-size:1.7rem;padding:0}
+#pads button{width:4rem;height:4rem;font-size:1.8rem;padding:0}
+#pads button.flash{background:var(--brass)}
+#ring{width:12rem;max-width:100%;color:var(--brass);animation:pop 1.2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(3rem) scale(.4)}}
+@media (prefers-reduced-motion:reduce){#ring{animation:none}}
+.petal{position:fixed;top:-2rem;color:var(--brass);opacity:.35;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}}
+section{box-shadow:0 0 3rem var(--line)}
+#open{position:relative;z-index:2;background:var(--card);transition:transform .2s;margin:5rem 0}
+#words span{flex:1;padding:.5rem;border-bottom:3px solid var(--line);font:700 1.5rem 'Aref Ruqaa',serif;min-height:3.4rem}
+#words span.on{border-color:var(--brass)}
+section{background:var(--card);border:1px solid var(--line);border-radius:1.2rem;padding:1.6rem 1.2rem}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;border-radius:.7rem;border:1px solid var(--brass);background:transparent;padding:.55rem 1.1rem}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input{width:100%;text-align:center;margin:.8rem 0}
+.row{display:flex;gap:.6rem;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+.tile{width:3.6rem;height:3.6rem;font-size:1.6rem}
+.tile:disabled{opacity:.25}
+#slot{min-height:3.4rem;font:700 2rem 'Aref Ruqaa',serif;letter-spacing:0}
+#grid{display:grid;grid-template-columns:repeat(3,4.2rem);gap:.6rem;justify-content:center;margin:1.2rem 0}
+#grid button{height:4.2rem;font-size:1.8rem;padding:0}
+#grid button.lit{background:var(--brass);color:var(--card)}
+#msg{min-height:1.8rem;color:var(--rose);white-space:pre-line;line-height:2.2}
+#letter{font-size:1.2rem;white-space:pre-line}
 </style>
 </head>
 <body>
 <main>
-  <div id="game">
-    <h1 id="title"></h1>
-  </div>
-  <p class="sub" id="sub">اضغطي على القلب</p>
-  <button id="heart" aria-label="اكشفي سبباً جديداً">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.8 1.1 5.6 3.1 1.8-2 3.5-3.1 5.6-3.1 3.7 0 5.5 3.9 4 7.3C19.500 16.400 12 21 12 21z"/></svg>
-  </button>
-  <div id="reason" aria-live="polite">…</div>
-  <div id="final">
-    <p id="q"></p>
-    <div class="row"><button class="btn" id="yes">نعم</button><button class="btn" id="no">لا</button></div>
-  </div>
-  <p id="win"></p>
+<h1>صندوق مهره</h1>
+<p>قفلت قلبي بستة أقفال، وما شي حد يروم يفتحها غيرج.</p>
+<div id="words"><span></span><span></span><span></span><span></span><span></span></div>
+
+<section id="s0">
+<h2>القفل الأول: رتبي الحروف</h2>
+<p>أحلى اسم عندي.</p>
+<div id="slot" aria-live="polite"></div>
+<div class="row" id="tiles"></div>
+<button id="clear">امسحي</button>
+</section>
+
+<section id="s1" hidden>
+<h2>القفل الثاني: سؤال من القلب</h2>
+<p>إذا قلبج له مفتاح، منو اللي ماسكنه؟</p>
+<input id="ans" aria-label="جوابج" autocomplete="off">
+<button id="check">جربي الجواب</button>
+</section>
+
+<section id="s2" hidden>
+<h2>القفل الثالث: نوّري كل القلوب</h2>
+<p>كل ضغطة تقلب القلب واللي جنبه.</p>
+<div id="grid"></div>
+<button id="reset">من البداية</button>
+</section>
+
+<section id="s3" hidden>
+<h2>القفل الرابع: الأزواج</h2>
+<p>دوري على كل صورتين متشابهتين.</p>
+<div id="pairs"></div>
+</section>
+
+<section id="s4" hidden>
+<h2>القفل الخامس: احفظي الترتيب</h2>
+<p>شوفي الرموز وهي تنوّر، وبعدين عيديها.</p>
+<div class="row" id="pads"></div>
+<button id="play">شوفي الترتيب</button>
+</section>
+
+<section id="s5" hidden>
+<h2>القفل الأخير</h2>
+<p>منو اللي يحبج أكثر من نفسه؟ (كلمتين)</p>
+<input id="who" aria-label="الاسم" autocomplete="off">
+<button id="sign">افتحي القفل</button>
+</section>
+
+<section id="end" hidden>
+<h2>انفتح الصندوق</h2>
+<button id="open">افتحي العلبة</button>
+<div id="gift" hidden>
+<svg id="ring" viewBox="0 0 120 140" role="img" aria-label="خاتم"><circle cx="60" cy="90" r="40" fill="none" stroke="currentColor" stroke-width="9"/><path d="M40 30L50 14H70L80 30L60 54Z" fill="#bfe6f5" stroke="#5aa9c9" stroke-width="2"/><path d="M40 30H80M50 14L54 30L60 54L66 30L70 14" fill="none" stroke="#5aa9c9" stroke-width="1.5"/></svg>
+<p id="letter"></p>
+</div>
+</section>
+<p id="msg" aria-live="polite"></p>
 </main>
 <script>
-/* ===== عدّلي هنا ===== */
-var NAME = "مهره";
-var REASONS = [
-  "ضحكتك تصلح أي يوم سيّئ.",
-  "اهتمامك بأصغر تفاصيلي يخليني أحس إني أكثر شخص محظوظ.",
-  "وجودك يجعل الدنيا أهدأ وأجمل.",
-  "طيبتك حقيقية، وما تتصنعينها.",
-  "معك أكون أحسن نسخة مني.",
-  "حتى صمتك معي مريح.",
-  "لأنك " + NAME + "، وما في مثلك."
-];
-var QUESTION = "تقبلين يا " + NAME + " أن أحبك العمر كله؟";
-var WIN = "عرفت إنك بتقولين نعم 💛\nأحبك يا " + NAME;
-/* ==================== */
+// عدّل من هنا
+const WORDS=['أنتِ','أحلى','شي','في','حياتي'];
+const LETTER='يا مهره القلب، يا أغلى عناويني\nيا ضحكةٍ لا بدت تزهر بساتيني\n\nلو ضاقت الدنيا وصار الدرب ظلمه\nألقى بعيونج ضوٍ فيه يهديني\n\nما أبغي من هالزمن مالٍ ولا جاه\nيكفيني إنج على دربي تمشيني\n\nهذا هو الخاتم، وهذا القلب في يدج\nأنا لج العمر كله، وإنتي سنيني';
+const ANSWERS=['مروان'];
 
-document.getElementById('title').textContent = "أسباب أحبك يا " + NAME;
-var i = 0, box = document.getElementById('reason'), sub = document.getElementById('sub');
-var heart = document.getElementById('heart');
-
-function confetti(n){
-  for(var k=0;k<n;k++){
-    var s=document.createElement('span'); s.className='c'; s.textContent=k%3?'\u2665':'\u2740';
-    s.style.left=Math.random()*100+'vw'; s.style.fontSize=(14+Math.random()*24)+'px';
-    s.style.animationDuration=(3+Math.random()*3)+'s';
-    document.body.appendChild(s); setTimeout(function(e){e.remove()},6500,s);
-  }
+const $=id=>document.getElementById(id);
+for(let i=0;i<14;i++){const p=document.createElement('span');p.className='petal';p.textContent=i%3?'♥':'🌹';p.setAttribute('aria-hidden','true');p.style.left=(i*7.1)+'%';p.style.animationDuration=(9+i%5*2)+'s';p.style.animationDelay=-(i*1.7)+'s';document.body.append(p);}
+const say=t=>$('msg').textContent=t;
+const tries={};
+function fail(id,text){
+  const left=3-(tries[id]=(tries[id]||0)+1);
+  if(left>0){say((id==='sign'?['من ذا الخنيث؟ 😒','الخاتم بدأ يفكر يغيّر رأيه 😏']:['من صدقج؟ هذا أسهل سؤال في الدنيا 😂 ','مرة ثانية؟ شكلج تجاوبين وإنتي نايمة 😴 '])[2-left]+'\n'+text.replace(' .. ','\n')+'\nباقي محاولات: '+left);return;}
+  $(id).disabled=true;say('ثلاث محاولات وكلها غلط؟ يا فشلتج 😂\nكلي زق 😒\nانتظري 15 ثانية وشغّلي مخج.');
+  setTimeout(()=>{tries[id]=0;$(id).disabled=false;say('عطيتج ثلاث محاولات جديدة.');},15000);
 }
-
-heart.onclick = function(){
-  if(i < REASONS.length){
-    box.textContent = REASONS[i]; box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
-    i++; sub.textContent = "السبب " + i + " من " + REASONS.length;
-    confetti(6);
-  }
-  if(i === REASONS.length){
-    setTimeout(function(){
-      heart.style.display='none'; box.style.display='none'; sub.style.display='none';
-      document.getElementById('q').textContent = QUESTION;
-      document.getElementById('final').style.display='flex';
-    }, 2400);
-  }
-};
-
-var no = document.getElementById('no');
-function dodge(e){
-  if(e) e.preventDefault();
-  no.classList.add('run');
-  var w = window.innerWidth - no.offsetWidth - 20, h = window.innerHeight - no.offsetHeight - 20;
-  no.style.left = Math.max(10, Math.random()*w) + 'px';
-  no.style.top = Math.max(10, Math.random()*h) + 'px';
+function solve(i){
+  const w=$('words').children[i];w.textContent=WORDS[i];w.className='on';
+  $('s'+i).hidden=true;say(['يا زين من رتّب الحروف.. ورتّب حياتي وياها 🤍','هيه نعم، قلبي ما له راعي غيره 🥰','نوّرتي القلوب، وإنتي نور عيوني يا غناتي ✨','كل زين له شبيه، إلا زينج ما شي مثله 🌹','فديت هالعقل وراعيته.. أريدج دوم ويايي ❤️'][i]);
+  if(i<4)$('s'+(i+1)).hidden=false;
+  else $('s5').hidden=false;
 }
-no.addEventListener('pointerenter', dodge);
-no.addEventListener('pointerdown', dodge);
-no.addEventListener('click', function(e){e.preventDefault()});
+let typed='';
+['ر','ه','م','ه'].forEach(c=>{
+  const b=document.createElement('button');b.className='tile';b.textContent=c;
+  b.onclick=()=>{typed+=c;b.disabled=true;$('slot').textContent=typed;
+    if(typed.length===4){typed==='مهره'?solve(0):say('قريبة! امسحي وجربي مرة ثانية.');}};
+  $('tiles').append(b);
+});
+$('clear').onclick=()=>{typed='';$('slot').textContent='';say('');[...$('tiles').children].forEach(b=>b.disabled=false);};
 
-document.getElementById('yes').onclick = function(){
-  document.getElementById('game').style.display='none';
-  document.getElementById('final').style.display='none';
-  var w=document.getElementById('win'); w.style.display='block'; w.style.whiteSpace='pre-line'; w.textContent=WIN;
-  confetti(60);
+const norm=s=>s.trim().replace(/\s+/g,' ').replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه');
+$('check').onclick=()=>ANSWERS.map(norm).includes(norm($('ans').value))?solve(1):fail('check','تلميح: اسمه يبدأ بحرف الميم.');
+$('ans').onkeydown=e=>{if(e.key==='Enter')$('check').click();};
+
+let on=[],done=false;
+const cells=[...Array(9)].map((_,i)=>{
+  const b=document.createElement('button');b.textContent='♥';b.setAttribute('aria-label','قلب '+(i+1));
+  b.onclick=()=>{if(done)return;flip(i);draw();if(on.every(Boolean)){done=true;setTimeout(()=>solve(2),600);}};
+  $('grid').append(b);return b;
+});
+function flip(i){[i,i-3,i+3,i%3?i-1:-1,i%3<2?i+1:-1].forEach(j=>{if(j>=0&&j<9)on[j]=!on[j];});}
+function draw(){cells.forEach((b,i)=>{b.classList.toggle('lit',on[i]);b.setAttribute('aria-pressed',on[i]);});}
+function start(){on=Array(9).fill(true);[0,4,8,5].forEach(flip);draw();}
+$('reset').onclick=start;start();
+
+let first=null,busy=false,found=0;
+['🌹','🌙','⭐','🦋','🌹','🎁','🦋','🌙','🍫','⭐','🍫','🎁'].forEach(e=>{
+  const b=document.createElement('button');b.textContent='؟';
+  b.onclick=()=>{if(busy||b.textContent!=='؟')return;b.textContent=e;
+    if(!first){first=b;return;}
+    const a=first;first=null;
+    if(a.textContent===e){found++;if(found===6)setTimeout(()=>solve(3),600);}
+    else{busy=true;setTimeout(()=>{a.textContent=b.textContent='؟';busy=false;},800);}};
+  $('pairs').append(b);
+});
+
+const SEQ=[0,2,1,3,0];let step=0,ready=false;
+const pads=['🌹','🌙','⭐','🦋'].map((e,i)=>{
+  const b=document.createElement('button');b.textContent=e;
+  b.onclick=()=>{if(!ready)return;
+    if(i!==SEQ[step]){ready=false;say('غلط بسيط، شوفي الترتيب مرة ثانية.');return;}
+    if(++step===SEQ.length){ready=false;solve(4);}};
+  $('pads').append(b);return b;
+});
+$('play').onclick=()=>{ready=false;step=0;say('');$('play').disabled=true;
+  SEQ.forEach((p,k)=>{setTimeout(()=>pads[p].classList.add('flash'),k*700);setTimeout(()=>pads[p].classList.remove('flash'),k*700+450);});
+  setTimeout(()=>{ready=true;$('play').disabled=false;say('دورج الحين');},SEQ.length*700);
 };
+$('sign').onclick=()=>{if(norm($('who').value)!==norm('حبيبي مروان')){fail('sign','تلميح: كلمتين، صاحب الخاتم اللي ينتظرج 💍');return;}
+  say('');$('s5').hidden=true;$('letter').textContent=LETTER;$('end').hidden=false;};
+$('who').onkeydown=e=>{if(e.key==='Enter')$('sign').click();};
+let runs=0;
+const taunts=['تعالي صوبي يا الغالية 😍','عيونج وايد تذبح 🥺','يا بعد جبدي 🌙','ضحكتج غاوية 🥰','غناتي تعبتي؟','فديت هاليد 🤍','ما أروم عنج يا روحي 😘','قرّبي يا نظر عيني ❤️'];
+function run(){const b=$('open');b.textContent=taunts[runs++];
+  b.style.transform=runs<taunts.length?'translate('+(Math.random()*160-80)+'px,'+(Math.random()*180-90)+'px)':'none';}
+$('open').onpointerenter=e=>{if(e.pointerType==='mouse'&&runs<taunts.length)run();};
+$('open').onclick=()=>{if(runs<taunts.length){run();return;}$('open').hidden=true;$('gift').hidden=false;};
 </script>
 </body>
 </html>
